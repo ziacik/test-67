@@ -44,6 +44,13 @@ describe("AnswerArea", () => {
 		expect(html).toContain("<input");
 	});
 
+	it("renders one text input per inline blank without choices", () => {
+		const html = render({ id: "fill", topic: "bio-poultry", prompt: "____ a ____.", answer: "hus / kačica", fillBlanks: [["hus"], ["kačica"]], explanation: "x" });
+		expect(html.match(/<input/g)).toHaveLength(2);
+		expect(html).toContain('inputMode="text"');
+		expect(html).not.toContain("choice-cards");
+	});
+
 	it("renders old choice questions as tap cards", () => {
 		const html = render({
 			id: "choice",

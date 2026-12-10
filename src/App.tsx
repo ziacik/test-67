@@ -339,7 +339,7 @@ function App() {
 					<p className="eyebrow">{boss ? "POSLEDNÁ PREKÁŽKA" : "ÚLOHA " + (index + 1)}</p>
 					{streak >= 3 && <div className="combo-badge">×{multiplier} COMBO</div>}
 				</div>
-				<h2>{question.prompt}</h2>
+				{!question.fillBlanks && <h2>{question.prompt}</h2>}
 
 				<form onSubmit={submit}>
 					<AnswerArea
@@ -359,7 +359,7 @@ function App() {
 									{showHint ? "Nápoveda použitá" : "Nápoveda · −40 % XP"}
 								</button>
 							)}
-							<button className="primary" type="submit" disabled={!answer.trim()}>SKONTROLOVAŤ</button>
+							<button className="primary" type="submit" disabled={question.fillBlanks ? question.fillBlanks.some((_, i) => !answer.split("\n")[i]?.trim()) : !answer.trim()}>SKONTROLOVAŤ</button>
 						</div>
 					)}
 

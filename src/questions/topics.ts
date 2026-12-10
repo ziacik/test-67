@@ -136,6 +136,13 @@ export const topics: Topic[] = [
 		icon: "🦠",
 	},
 	{
+		id: "bio-poultry",
+		subject: "biology",
+		name: "Chovateľsky významné vtáky",
+		description: "Doplňovačky podľa strán 24–25: kura, morka, hus, kačica a chov hydiny.",
+		icon: "🐔",
+	},
+	{
 		id: "hist-mixed",
 		subject: "history",
 		name: "Mix",

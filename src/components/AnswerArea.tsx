@@ -19,6 +19,35 @@ export function AnswerArea({
 	onInputChange,
 	inputRef,
 }: Props) {
+	if (question.fillBlanks) {
+		const parts = question.prompt.split("____");
+		const values = answer.split("\n");
+		return (
+			<div className="fill-sentence">
+				{parts.map((part, index) => (
+					<span key={index}>
+						{part}
+						{index < parts.length - 1 && (
+							<input
+								ref={index === 0 ? inputRef : undefined}
+								aria-label={"Doplň políčko " + (index + 1)}
+								inputMode="text"
+								autoComplete="off"
+								value={values[index] ?? ""}
+								onChange={(event) => {
+									const next = question.fillBlanks!.map((_, i) => i === index ? event.target.value : values[i] ?? "");
+									onInputChange(next.join("\n"));
+								}}
+								disabled={disabled}
+								required
+							/>
+						)}
+					</span>
+				))}
+			</div>
+		);
+	}
+
 	if (question.interaction && question.interaction.kind !== "input") {
 		return (
 			<QuestionInteraction

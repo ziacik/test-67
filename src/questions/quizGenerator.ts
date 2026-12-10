@@ -5,6 +5,7 @@ import {
 } from "./generator";
 import { generateBalancedSlovakQuestion } from "./balancedSlovakQuestion";
 import { generateBiologyRoundQuestion } from "./biologyGenerator";
+import { generatePoultryQuestion, isFillCorrect } from "./poultryGenerator";
 import { generateHistoryRoundQuestion } from "./historyGenerator";
 import { generateGermanRoundQuestion } from "./germanGenerator";
 import { generatePhysicsRoundQuestion } from "./physicsGenerator";
@@ -28,6 +29,7 @@ function isSlovakTopic(topic: AnyTopicId): topic is SlovakTopicId {
 
 export function generateRoundQuestion(topic: AnyTopicId, index: number) {
 	if (topic === "bio-microbes") return generateBiologyRoundQuestion(index);
+	if (topic === "bio-poultry") return generatePoultryQuestion(index);
 	if (isPhysicsTopic(topic)) return generatePhysicsRoundQuestion(topic, index);
 	if (isHistoryTopic(topic)) return generateHistoryRoundQuestion(topic, index);
 	if (isGermanTopic(topic)) return generateGermanRoundQuestion(topic, index);
@@ -50,6 +52,7 @@ function normalizedGermanAnswer(value: string): string {
 }
 
 export function isCorrect(question: import("./types").Question, answer: string): boolean {
+  if (question.fillBlanks) return isFillCorrect(question, answer);
   if (question.topic.startsWith("de-")) {
     return normalizedGermanAnswer(question.answer) === normalizedGermanAnswer(answer);
   }

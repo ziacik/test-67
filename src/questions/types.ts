@@ -21,7 +21,7 @@ export type SlovakTopicId =
 	| "sk-literature"
 	| "sk-pronouns";
 
-export type BiologyTopicId = "bio-microbes";
+export type BiologyTopicId = "bio-microbes" | "bio-poultry";
 export type HistoryTopicId = "hist-mixed" | "hist-obdobia" | "hist-archeologia" | "hist-vyvoj" | "hist-paleolit" | "hist-neolit" | "hist-kovy";
 export type GermanTopicId = "de-mixed" | "de-01" | "de-02" | "de-03" | "de-04" | "de-05" | "de-06" | "de-07" | "de-08" | "de-09" | "de-10" | "de-11" | "de-12";
 export type PhysicsTopicId = PhysicsGroupId | "fy-mixed";
@@ -72,6 +72,8 @@ export type Question = {
 	prompt: string;
 	answer: string;
 	choices?: string[];
+	fillBlanks?: readonly (readonly string[])[];
+	unorderedBlanks?: boolean;
 	interaction?: QuestionInteraction;
 	hint?: string;
 	explanation: string;
